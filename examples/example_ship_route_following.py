@@ -40,7 +40,7 @@ env_config = EnvironmentConfiguration(
     wind_speed=0,
     wind_direction=0
 )
-mec_mode_params = MachineryModeParams(
+fault_case_mode_params = MachineryModeParams(
     main_engine_capacity=main_engine_capacity,
     electrical_capacity=diesel_gen_capacity,
     shaft_generator_state=hybrid_shaft_gen_as_offline
@@ -147,7 +147,6 @@ while ship_model.int.time < ship_model.int.sim_time:
     ship_model.update_differentials(engine_throttle=throttle, rudder_angle=rudder_angle)
     ship_model.integrate_differentials()
 
-    integrator_term.append(auto_pilot.navigate.e_ct_int)
     times.append(ship_model.int.time)
 
     # Make a drawing of the ship from above every 20 second
@@ -177,6 +176,5 @@ fuel_ifg, fuel_ax = plt.subplots()
 results.plot(x='time [s]', y='power [kw]', ax=fuel_ax)
 
 int_fig, int_ax = plt.subplots()
-int_ax.plot(times, integrator_term)
 
 plt.show()

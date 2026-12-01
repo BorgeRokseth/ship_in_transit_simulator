@@ -1110,16 +1110,19 @@ class ThrottleFromSpeedSetPointSimplifiedPropulsion:
         throttle = self.ship_speed_controller.pi_ctrl(setpoint=speed_set_point, measurement=measured_speed)
         return self.ship_speed_controller.sat(val=throttle, low=0, hi=1.1)
 
+
 class HeadingControllerGains(NamedTuple):
     kp: float
     kd: float
     ki: float
+
 
 class LosParameters(NamedTuple):
     radius_of_acceptance: float
     lookahead_distance: float
     integral_gain: float
     integrator_windup_limit: float
+
 
 class HeadingByReferenceController:
     def __init__(self, gains: HeadingControllerGains, time_step, max_rudder_angle):
